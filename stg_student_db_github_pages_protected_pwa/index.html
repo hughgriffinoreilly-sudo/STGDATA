@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>St. Gabriel Catholic School Student Database</title>
+  <link rel="stylesheet" href="styles.css" />
+
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+</head>
+<body>
+  <div id="gate" class="gate-overlay" aria-modal="true" role="dialog">
+    <div class="gate-card">
+      <h2>St. Gabriel Catholic School</h2>
+      <p class="muted">Enter password to view the Student Database.</p>
+      <input id="gateInput" type="password" placeholder="Password" autocomplete="current-password" />
+      <button id="gateBtn">Unlock</button>
+      <p id="gateErr" class="gate-error" role="alert" aria-live="polite"></p>
+    </div>
+  </div>
+
+<div id="password-screen" style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;background:#f7f7f8;">
+  <h2>Please enter the password to access the Student Database</h2>
+  <input type="password" id="pwInput" placeholder="Password" style="padding:10px;margin:10px;font-size:16px;" />
+  <button id="pwButton" style="padding:10px 20px;font-size:16px;">Enter</button>
+  <p id="pwError" style="color:red;display:none;">Incorrect password.</p>
+</div>
+
+<div id="main-content" style="display:none;">
+  <header class="site-header">
+    <img src="assets/header.png" alt="St. Gabriel Catholic School" class="header-image" />
+    <h1>St. Gabriel Catholic School Student Database</h1>
+  </header>
+
+  <main class="container">
+    <div class="search-area">
+      <label for="searchInput" class="sr-only">Search by name</label>
+      <input id="searchInput" type="text" placeholder="Start typing a student's name…" autocomplete="off" />
+      <ul id="suggestions" class="suggestions" aria-label="Name suggestions"></ul>
+    </div>
+
+    <section id="result" class="result" aria-live="polite">
+      <p class="muted">Search to see a student's details (Age, Class, DOB, Gender).</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <small>&copy; <span id="year"></span> St. Gabriel Catholic School</small>
+  </footer>
+</div>
+
+<script>
+document.getElementById('pwButton').addEventListener('click', function() {
+  var val = document.getElementById('pwInput').value;
+  if (val === 'JAGUARS') {
+    document.getElementById('password-screen').style.display = 'none';
+    document.getElementById('main-content').style.display = 'block';
+  } else {
+    document.getElementById('pwError').style.display = 'block';
+  }
+});
+</script>
+
+<script src="app.js"></script>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./service-worker.js');
+      });
+    }
+  </script>
+
+</body>
+</html>
